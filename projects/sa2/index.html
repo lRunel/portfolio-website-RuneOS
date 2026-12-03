@@ -177,8 +177,6 @@ pre.diagram {
   <p>Most distributed training assumes a dedicated cluster of identical machines. SA2 uses personal devices instead, which are uneven: a gaming laptop finishes a round many times faster than a phone, and phones drop off Wi-Fi. If the server waits for everyone each round, the fast machines sit idle. If it waits for no one, slow devices' updates arrive late and hurt the model. SA2 handles this with a time-limited round and a learned policy for how long to wait.</p>
 
   <div class="badge-row">
-    <a href="docs/RESEARCH_PAPER.md" class="badge" target="_blank" style="text-decoration:none; color:#e8e8e8; border-color:#555;">Read Paper ↗</a>
-    <a href="docs/EVALUATION_REPORT.md" class="badge" target="_blank" style="text-decoration:none; color:#e8e8e8; border-color:#555;">Evaluation ↗</a>
     <span class="badge">PyTorch</span>
     <span class="badge">FastAPI</span>
     <span class="badge">Soft Actor-Critic</span>
@@ -279,79 +277,9 @@ pre.diagram {
 
   <hr class="section-divider">
 
-  <!-- LAYER 4 — Documentation, Textbooks & Papers -->
+  <!-- LAYER 4 — Documentation -->
   <h2>Documentation</h2>
-  <p>Write-ups, study notes and evaluation reports:</p>
-
-  <div class="doc-list">
-    <a href="docs/TEXTBOOK_PART1.md" class="doc-item" target="_blank">
-      <div class="doc-info">
-        <span class="material-symbols-rounded doc-icon">menu_book</span>
-        <div>
-          <div class="doc-name">Textbook (Part 1): Distributed Deep Learning Foundations &amp; Async SGD</div>
-          <div class="doc-meta">TEXTBOOK_PART1.md · 22 KB · Theoretical Foundations, Gradients &amp; Staleness</div>
-        </div>
-      </div>
-      <div class="doc-link-btn">Read Textbook ↗</div>
-    </a>
-
-    <a href="docs/TEXTBOOK_PART2.md" class="doc-item" target="_blank">
-      <div class="doc-info">
-        <span class="material-symbols-rounded doc-icon">menu_book</span>
-        <div>
-          <div class="doc-name">Textbook (Part 2): Implementation, Heterogeneous Scheduling &amp; Optimization</div>
-          <div class="doc-meta">TEXTBOOK_PART2.md · 21 KB · FastAPI Controller, Termux Workers, k-Step Heuristics</div>
-        </div>
-      </div>
-      <div class="doc-link-btn">Read Textbook ↗</div>
-    </a>
-
-    <a href="docs/RESEARCH_PAPER.md" class="doc-item" target="_blank">
-      <div class="doc-info">
-        <span class="material-symbols-rounded doc-icon">description</span>
-        <div>
-          <div class="doc-name">Research Paper: Opportunistic Deep Learning on Heterogeneous Personal Devices</div>
-          <div class="doc-meta">RESEARCH_PAPER.md · 28 KB · Complete Academic Manuscript</div>
-        </div>
-      </div>
-      <div class="doc-link-btn">Read Paper ↗</div>
-    </a>
-
-
-    <a href="docs/ARCHITECTURE.md" class="doc-item" target="_blank">
-      <div class="doc-info">
-        <span class="material-symbols-rounded doc-icon">account_tree</span>
-        <div>
-          <div class="doc-name">Distributed Framework Architecture Specification</div>
-          <div class="doc-meta">ARCHITECTURE.md · 21 KB · Full Pipeline &amp; Protocol Design</div>
-        </div>
-      </div>
-      <div class="doc-link-btn">View Markdown ↗</div>
-    </a>
-
-    <a href="docs/DRL_COMPARISON_REPORT.md" class="doc-item" target="_blank">
-      <div class="doc-info">
-        <span class="material-symbols-rounded doc-icon">analytics</span>
-        <div>
-          <div class="doc-name">DRL Comparison &amp; Benchmark Report</div>
-          <div class="doc-meta">DRL_COMPARISON_REPORT.md · 9 KB · Comparative Empirical Study</div>
-        </div>
-      </div>
-      <div class="doc-link-btn">View Markdown ↗</div>
-    </a>
-
-    <a href="docs/EVALUATION_REPORT.md" class="doc-item" target="_blank">
-      <div class="doc-info">
-        <span class="material-symbols-rounded doc-icon">fact_check</span>
-        <div>
-          <div class="doc-name">Empirical Evaluation &amp; Convergence Report</div>
-          <div class="doc-meta">EVALUATION_REPORT.md · 3 KB · Convergence Tests &amp; Loss Metrics</div>
-        </div>
-      </div>
-      <div class="doc-link-btn">View Markdown ↗</div>
-    </a>
-
-  </div>
+  <p>The full write-ups (architecture, research paper and evaluation reports) are withheld for now while a patent application on this work is being filed. Happy to walk through the design in an interview.</p>
 
   <hr class="section-divider">
 
