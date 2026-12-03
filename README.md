@@ -1,46 +1,78 @@
-# Rune-os — Shubham Chowta's portfolio
+# RuneOS — Browser Operating System & Engineering Portfolio
 
-A portfolio site that runs on a small operating-system kernel written in C and compiled to WebAssembly.
-The desktop, windows and terminal are plain JavaScript; every terminal command (`ls`, `cd`, `cat`, `ps`, …)
-is sent to the kernel as a syscall.
+<p align="center">
+  <strong>An interactive desktop operating system powered by a ~1,000-line monolithic C kernel compiled to WebAssembly</strong>
+</p>
 
-## What's in the kernel
+<p align="center">
+  <a href="https://shubhamrchowta.pages.dev/os.html"><img src="https://img.shields.io/badge/Boot_Live_OS-shubhamrchowta.pages.dev%2Fos.html-2563eb?style=for-the-badge" alt="Boot RuneOS"></a>
+  <a href="https://shubhamrchowta.pages.dev"><img src="https://img.shields.io/badge/Portfolio_Home-shubhamrchowta.pages.dev-0f172a?style=for-the-badge" alt="Portfolio"></a>
+</p>
 
-`kernel/` (~1,000 lines of C, built with Emscripten):
+<p align="center">
+  <img src="https://img.shields.io/badge/Kernel-C99-555555?logo=c&logoColor=white" alt="C">
+  <img src="https://img.shields.io/badge/Runtime-WebAssembly_(Emscripten)-654ff0?logo=webassembly&logoColor=white" alt="WebAssembly">
+  <img src="https://img.shields.io/badge/Desktop-Vanilla_JS_Window_Manager-f7df1e?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/License-MIT-22c55e" alt="MIT License">
+</p>
 
-- **Processes** — process control blocks, spawn/exit/reap, and a cooperative round-robin scheduler.
-- **Virtual filesystem** — an in-memory tree with directories and files, plus pseudo-files:
-  `/proc` (process list) and `/kernel/state` (live kernel stats, shown in the desktop widget).
-- **Syscalls** — `PING, SPAWN, EXIT, REAP, READ, WRITE, MKDIR, LS, TOUCH, CHDIR, GETCWD, SETSTATE`,
-  dispatched in `core/kernel.c` and exposed to JavaScript through `kernel_wasm.c`.
-- **Content** — `~/resume.txt` and `~/projects/*.txt` are short summaries compiled into the kernel.
+---
 
-"Cache" (`cache <question>` in the terminal) is a scripted Q&A helper: it matches questions against
-hand-written answers in `js/qa_database.js`. It is not a language model.
+## Live Links
 
-## Layout
+- **Boot RuneOS Desktop (`os.html`):** [https://shubhamrchowta.pages.dev/os.html](https://shubhamrchowta.pages.dev/os.html)
+- **Main Portfolio Overview:** [https://shubhamrchowta.pages.dev](https://shubhamrchowta.pages.dev)
+- **Kernel Architecture & Syscall Reference:** [https://shubhamrchowta.pages.dev/projects/runeos/](https://shubhamrchowta.pages.dev/projects/runeos/)
+
+---
+
+## Architecture
+
+Every command typed into the RuneOS terminal (`ls`, `cd`, `cat`, `mkdir`, `touch`, `ps`, …) executes as a real system call dispatched into a WebAssembly-compiled C kernel:
 
 ```
-index.html            Desktop + mobile layouts
-css/index.css         All styles for the main page
-js/                   Shell (syscall bridge), window manager, apps, desktop background
-kernel/               C kernel source + Makefile
-wasm/                 Compiled kernel (kernel.js + kernel.wasm) — commit after rebuilding
-projects/<name>/      One standalone page per project, with its docs and figures
-assets/               Resume PDF, favicon, wallpapers
-build-site.sh         Copies just the site files into dist/ for deployment
+┌───────────────────────────────────────────────────────────────────┐
+│              Browser User Space (Vanilla JavaScript)              │
+│   WindowManager.js  •  Shell.js  •  AppManager.js  •  3D Scene    │
+└───────────────────────────────┬───────────────────────────────────┘
+                                │  Emscripten FFI (kernel_wasm.c)
+                                ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                Monolithic C Kernel (kernel/core/)                 │
+│                                                                   │
+│  • Syscall Dispatcher (kernel.c):                                 │
+│    PING, SPAWN, EXIT, REAP, READ, WRITE, MKDIR, LS, TOUCH,        │
+│    CHDIR, GETCWD, SETSTATE                                        │
+│  • Process Subsystem: Process Control Blocks (PCB), lifecycle     │
+│    transitions, and cooperative round-robin task scheduler        │
+│  • Virtual File System (vfs.c): Hierarchical in-memory tree +     │
+│    live diagnostic pseudo-filesystems (/proc, /kernel/state)      │
+└───────────────────────────────────────────────────────────────────┘
 ```
 
-## Run locally
+## Repository Layout
+
+```text
+os.html               Interactive RuneOS desktop & terminal environment
+webpage.html          Clean engineering portfolio & project index
+css/                  Desktop windowing, terminal, and responsive styling
+js/                   Syscall shell bridge, window manager, 3D desktop scene
+kernel/               Monolithic C kernel source + Emscripten Makefile
+wasm/                 Compiled WebAssembly kernel binary (kernel.js + kernel.wasm)
+projects/<name>/      Standalone technical deep-dives, architecture docs & figures
+build-site.sh         Packages static bundle into dist/ for Cloudflare Pages
+```
+
+## Run Locally
 
 ```bash
-python3 -m http.server 8000     # then open http://localhost:8000
+python3 -m http.server 8000
+# Open http://localhost:8000/os.html
 ```
 
-## Rebuild the kernel
+## Rebuild the C Kernel from Source
 
-Requires the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) installed at `./emsdk`
-(or edit `EMCC` in `kernel/Makefile`).
+Requires the [Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html) (`emcc`):
 
 ```bash
 make -C kernel
@@ -53,6 +85,7 @@ make -C kernel
 npx wrangler pages deploy dist
 ```
 
-## Credits
+## Credits & License
 
-Interactive line figures: [hairline](https://hairline.lucasmarkes.com) by Lucas Marques (MIT), vendored at `js/vendor/hairline.js`.
+- Interactive line figures powered by [hairline](https://hairline.lucasmarkes.com) by Lucas Marques (MIT), vendored at `js/vendor/hairline.js`.
+- Kernel and portfolio source released under the [MIT License](LICENSE).
