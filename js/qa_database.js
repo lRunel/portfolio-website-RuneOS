@@ -52,12 +52,12 @@ window.QA_RULES = [
     {
         pattern: /\b(awsolotl|lockstep|cedar|aws)\b/i,
         answer: "AWSolotl (Lockstep Recall): a hackathon control plane that checks an AI agent's proposed AWS actions against Cedar policies " +
-                "before they run, and logs every decision to an append-only DynamoDB/S3 audit trail. 131 pytest tests (245 assertions). Code: github.com/lRunel/AWSolotl"
+                "before they run, and logs every decision to an append-only DynamoDB/S3 audit trail. 262 passing pytest tests. Code: github.com/lRunel/AWSolotl"
     },
     {
         pattern: /\b(arecanut|crop|disease|tflite|drone|uav)\b/i,
-        answer: "Arecanut disease detector: a 9-class MobileNetV2 classifier trained on 4,000+ images by a 4-person team, 98.5% validation accuracy. " +
-                "INT8 TFLite quantization cut model size by about 70% for offline use in a React Native app."
+        answer: "Arecanut disease detector: a 9-class MobileNetV2 classifier trained on ~11k images by a 4-person team, 99.95% accuracy on the held-out test set. " +
+                "Full-INT8 TFLite model (2.9 MB) runs offline in a React Native app in under 100 ms per image."
     },
     {
         pattern: /\b(arwear|ar ?shirt|try-?on|augmented)\b/i,

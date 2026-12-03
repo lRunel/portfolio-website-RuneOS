@@ -197,7 +197,7 @@ const AppManager = {
                         <div class="overview-avatar">SC</div>
                         <div class="overview-id">
                             <h2 class="overview-name">Shubham R Chowta</h2>
-                            <p class="overview-role">Backend & Systems Engineer · Python, C, AWS, ML</p>
+                            <p class="overview-role">AI/ML & Systems Engineer · Python, C, PyTorch, AWS</p>
                             <p class="overview-location"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:text-bottom">location_on</span> Mangaluru / Udupi, India · Open to Relocation & Remote</p>
                         </div>
                     </div>
@@ -219,12 +219,12 @@ const AppManager = {
                             <div class="metric-desc">SA2: 94.07% vs 84.62% MNIST accuracy over synchronous training, 6 laptops &amp; phones, 5-min run</div>
                         </div>
                         <div class="metric-card">
-                            <div class="metric-val">98.5%</div>
-                            <div class="metric-desc">Arecanut detector: validation accuracy, 9 classes, 4,000+ images; ~70% smaller after INT8 quantization</div>
+                            <div class="metric-val">99.95%</div>
+                            <div class="metric-desc">Arecanut detector: held-out test accuracy, 9 classes, ~11k images; 2.9 MB INT8 model, &lt;100 ms on-phone</div>
                         </div>
                         <div class="metric-card">
-                            <div class="metric-val">131</div>
-                            <div class="metric-desc">AWSolotl: pytest tests (245 assertions) covering the policy checks and audit log</div>
+                            <div class="metric-val">262</div>
+                            <div class="metric-desc">AWSolotl: passing pytest tests covering the policy checks and audit log</div>
                         </div>
                         <div class="metric-card">
                             <div class="metric-val">1 of 60</div>
@@ -348,7 +348,7 @@ const AppManager = {
  > ^ <
 
 Rune-os — a C kernel compiled to WebAssembly
-Shubham R Chowta · Backend & Systems Engineer
+Shubham R Chowta · AI/ML & Systems Engineer
 Commands run on the kernel. Try 'ls', 'ps', 'cat /kernel/state', or 'help':`;
 
             output.innerHTML = `
@@ -595,7 +595,7 @@ Commands run on the kernel. Try 'ls', 'ps', 'cat /kernel/state', or 'help':`;
               tags: ['PyTorch', 'Reinforcement Learning', 'FastAPI', 'Android'],
               desc: 'Distributed training across laptops and phones. Time-bounded rounds reach 94.07% vs 84.62% for synchronous training in a 5-minute MNIST run; a Soft Actor-Critic controller matches a tuned heuristic.' },
             { slug: 'awsolotl', figure: 'vault', title: 'AWSolotl', badge: 'Hackathon', accent: '#f0a050', featured: true,
-              gh: 'https://github.com/lRunel/AWSolotl', stat: '131 tests', statLabel: '245 assertions',
+              gh: 'https://github.com/lRunel/AWSolotl', stat: '262 tests', statLabel: 'all passing',
               tags: ['AWS', 'Cedar', 'DynamoDB', 'pytest'],
               desc: "Checks an AI agent's proposed AWS actions against Cedar policies before they run, and records every decision in an append-only audit log." },
             { slug: 'gem', figure: 'relay', title: 'GEM', accent: '#4eca8b', featured: true,
@@ -607,7 +607,7 @@ Commands run on the kernel. Try 'ls', 'ps', 'cat /kernel/state', or 'help':`;
               desc: 'This site. A small C kernel with processes, a scheduler, an in-memory filesystem and syscalls, compiled to WebAssembly. The terminal talks to it.' },
             { slug: 'arecanut', figure: 'phone', title: 'Arecanut Disease Detector', badge: 'Team of 4', accent: '#4eca8b',
               tags: ['TensorFlow', 'TFLite', 'React Native'],
-              desc: '9-class MobileNetV2 classifier for arecanut crop diseases, 98.5% validation accuracy, INT8-quantized to run offline on phones.' },
+              desc: '9-class MobileNetV2 classifier for arecanut crop diseases, 99.95% held-out test accuracy on ~11k images, INT8-quantized (2.9 MB) to run offline on phones.' },
             { slug: 'arshirt', figure: 'rail', title: 'ARWear', accent: '#f06aa0',
               tags: ['MediaPipe', 'Three.js', 'Computer Vision'],
               desc: 'Virtual shirt try-on in the browser: 33 tracked body landmarks drive a 3D garment mesh in real time.' },

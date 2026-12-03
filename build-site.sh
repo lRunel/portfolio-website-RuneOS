@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf dist
 mkdir -p dist
-cp index.html dist/
+cp os.html dist/index.html
 cp -r css js wasm projects dist/
 mkdir -p dist/assets
 cp -r assets/wallpaper assets/favicon.jpg assets/Shubham_Chowta_SWE_Backend.pdf dist/assets/

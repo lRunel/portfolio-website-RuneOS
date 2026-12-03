@@ -1,7 +1,7 @@
 # RuneOS — Browser Operating System & Engineering Portfolio
 
 <p align="center">
-  <strong>An interactive desktop operating system powered by a ~1,000-line monolithic C kernel compiled to WebAssembly</strong>
+  <strong>An interactive desktop operating system powered by a ~1,300-line monolithic C kernel compiled to WebAssembly</strong>
 </p>
 
 <p align="center">

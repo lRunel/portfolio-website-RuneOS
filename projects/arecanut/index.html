@@ -189,19 +189,15 @@ pre.diagram {
 
   <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
     <div class="metric-card">
-      <div class="metric-value">~97%</div>
-      <div class="metric-label">accuracy of the INT8 on-phone model</div>
+      <div class="metric-value">99.95%</div>
+      <div class="metric-label">held-out test accuracy (9 classes, ~11k images)</div>
     </div>
     <div class="metric-card">
-      <div class="metric-value">98.5%</div>
-      <div class="metric-label">validation accuracy (9 classes)</div>
+      <div class="metric-value">2.9 MB</div>
+      <div class="metric-label">full-INT8 TFLite model</div>
     </div>
     <div class="metric-card">
-      <div class="metric-value">3.0 MB</div>
-      <div class="metric-label">INT8 TFLite model size (70% cut)</div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-value">&lt;45 ms</div>
+      <div class="metric-value">&lt;100 ms</div>
       <div class="metric-label">on-device mobile inference</div>
     </div>
   </div>
@@ -230,7 +226,7 @@ pre.diagram {
   <div style="background: #141414; border: 1px solid #282828; border-radius: 12px; padding: 18px; margin: 24px 0;">
     <h3 style="font-size: 14px; font-weight: 600; color: #e8e8e8; margin-bottom: 8px;">Figure: Training Convergence &amp; Validation Accuracy Trajectory</h3>
     <img src="fig_combined.png" alt="Arecanut Training Convergence and Validation Accuracy Curves" style="width: 100%; border-radius: 8px; border: 1px solid #222; display: block;">
-    <p style="font-size: 12.5px; color: #888; margin-top: 10px; margin-bottom: 0;">Cross-entropy loss and multi-class classification accuracy across training epochs for the 9-class MobileNetV2 architecture. Reaches 98.5% validation and 99.95% on external out-of-distribution field tests.</p>
+    <p style="font-size: 12.5px; color: #888; margin-top: 10px; margin-bottom: 0;">Cross-entropy loss and multi-class classification accuracy across training epochs for the 9-class MobileNetV2 architecture. Reaches 99.95% accuracy on the held-out test set.</p>
   </div>
 
   <hr class="section-divider">
