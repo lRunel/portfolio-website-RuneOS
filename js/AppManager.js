@@ -197,7 +197,7 @@ const AppManager = {
                         <div class="overview-avatar">SC</div>
                         <div class="overview-id">
                             <h2 class="overview-name">Shubham R Chowta</h2>
-                            <p class="overview-role">AI/ML & Systems Engineer · Python, C, PyTorch, AWS</p>
+                            <p class="overview-role">B.Tech CSE (AI &amp; ML), 2027 · Python, C, PyTorch, AWS</p>
                             <p class="overview-location"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:text-bottom">location_on</span> Mangaluru / Udupi, India · Open to Relocation & Remote</p>
                         </div>
                     </div>
@@ -348,7 +348,7 @@ const AppManager = {
  > ^ <
 
 Rune-os — a C kernel compiled to WebAssembly
-Shubham R Chowta · AI/ML & Systems Engineer
+Shubham R Chowta · B.Tech CSE (AI & ML), 2027
 Commands run on the kernel. Try 'ls', 'ps', 'cat /kernel/state', or 'help':`;
 
             output.innerHTML = `
