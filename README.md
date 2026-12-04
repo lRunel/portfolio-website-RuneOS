@@ -1,8 +1,6 @@
-# RuneOS — Browser Operating System & Engineering Portfolio
+# RuneOS: Browser Operating System and Engineering Portfolio
 
-<p align="center">
-  <strong>An interactive desktop operating system powered by a ~1,300-line monolithic C kernel compiled to WebAssembly</strong>
-</p>
+Interactive desktop environment powered by a ~1,300-line monolithic C kernel compiled to WebAssembly.
 
 <p align="center">
   <a href="https://shubhamrchowta.pages.dev/os.html"><img src="https://img.shields.io/badge/Boot_Live_OS-shubhamrchowta.pages.dev%2Fos.html-2563eb?style=for-the-badge" alt="Boot RuneOS"></a>
@@ -16,19 +14,15 @@
   <img src="https://img.shields.io/badge/License-MIT-22c55e" alt="MIT License">
 </p>
 
----
-
 ## Live Links
 
 - **Boot RuneOS Desktop (`os.html`):** [https://shubhamrchowta.pages.dev/os.html](https://shubhamrchowta.pages.dev/os.html)
 - **Main Portfolio Overview:** [https://shubhamrchowta.pages.dev](https://shubhamrchowta.pages.dev)
-- **Kernel Architecture & Syscall Reference:** [https://shubhamrchowta.pages.dev/projects/runeos/](https://shubhamrchowta.pages.dev/projects/runeos/)
-
----
+- **Kernel Architecture and Syscall Reference:** [https://shubhamrchowta.pages.dev/projects/runeos/](https://shubhamrchowta.pages.dev/projects/runeos/)
 
 ## Architecture
 
-Every command typed into the RuneOS terminal (`ls`, `cd`, `cat`, `mkdir`, `touch`, `ps`, …) executes as a real system call dispatched into a WebAssembly-compiled C kernel:
+Every command typed into the RuneOS terminal (`ls`, `cd`, `cat`, `mkdir`, `touch`, `ps`, ...) executes as a system call dispatched into a WebAssembly-compiled C kernel:
 
 ```
 ┌───────────────────────────────────────────────────────────────────┐
@@ -53,13 +47,12 @@ Every command typed into the RuneOS terminal (`ls`, `cd`, `cat`, `mkdir`, `touch
 ## Repository Layout
 
 ```text
-os.html               Interactive RuneOS desktop & terminal environment
-webpage.html          Clean engineering portfolio & project index
+os.html               Interactive RuneOS desktop and terminal environment
 css/                  Desktop windowing, terminal, and responsive styling
 js/                   Syscall shell bridge, window manager, 3D desktop scene
-kernel/               Monolithic C kernel source + Emscripten Makefile
+kernel/               Monolithic C kernel source and Emscripten Makefile
 wasm/                 Compiled WebAssembly kernel binary (kernel.js + kernel.wasm)
-projects/<name>/      Standalone technical deep-dives, architecture docs & figures
+projects/<name>/      Standalone technical deep-dives, architecture docs, and figures
 build-site.sh         Packages static bundle into dist/ for Cloudflare Pages
 ```
 
@@ -85,7 +78,7 @@ make -C kernel
 npx wrangler pages deploy dist
 ```
 
-## Credits & License
+## Credits and License
 
 - Interactive line figures powered by [hairline](https://hairline.lucasmarkes.com) by Lucas Marques (MIT), vendored at `js/vendor/hairline.js`.
 - Kernel and portfolio source released under the [MIT License](LICENSE).
