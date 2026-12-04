@@ -99,3 +99,41 @@ pre, .diagram { border-radius: 12px; border: 1px solid var(--line); background: 
 @media (max-width: 720px) {
   .hero-figure { float: none; width: 220px; margin: 0 auto 8px; }
 }
+
+/* Embedded Project Demo Video */
+.demo-video-card {
+  margin: 28px 0 32px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #070b16;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+  clear: both;
+}
+.demo-video-card video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #070b16;
+}
+.demo-video-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #0f1422;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.demo-video-caption a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.demo-video-caption a:hover {
+  text-decoration: underline;
+}

@@ -238,6 +238,8 @@ extern const char *get_project_gem_text(void);
 extern const char *get_project_sa2_text(void);
 extern const char *get_project_arshirt_text(void);
 extern const char *get_project_runeos_text(void);
+extern const char *get_project_structguard_text(void);
+extern const char *get_project_awsolotl_text(void);
 
 /* Read functions for project files */
 static int project_arecanut_read(vfs_node_t *node, char *buffer, size_t size) {
@@ -258,6 +260,14 @@ static int project_arshirt_read(vfs_node_t *node, char *buffer, size_t size) {
 }
 static int project_runeos_read(vfs_node_t *node, char *buffer, size_t size) {
     const char *html = get_project_runeos_text();
+    return snprintf(buffer, size, "%s", html);
+}
+static int project_structguard_read(vfs_node_t *node, char *buffer, size_t size) {
+    const char *html = get_project_structguard_text();
+    return snprintf(buffer, size, "%s", html);
+}
+static int project_awsolotl_read(vfs_node_t *node, char *buffer, size_t size) {
+    const char *html = get_project_awsolotl_text();
     return snprintf(buffer, size, "%s", html);
 }
 
@@ -307,19 +317,39 @@ static vfs_node_t project_runeos_file = {
     .write = NULL,
     .owner = OWNER_SYSTEM
 };
+static vfs_node_t project_structguard_file = {
+    .name = "structguard.txt",
+    .type = VFS_FILE,
+    .child_count = 0,
+    .children = NULL,
+    .read = project_structguard_read,
+    .write = NULL,
+    .owner = OWNER_SYSTEM
+};
+static vfs_node_t project_awsolotl_file = {
+    .name = "awsolotl.txt",
+    .type = VFS_FILE,
+    .child_count = 0,
+    .children = NULL,
+    .read = project_awsolotl_read,
+    .write = NULL,
+    .owner = OWNER_SYSTEM
+};
 
 static vfs_node_t *projects_children[MAX_DIR_CHILDREN] = {
-    &project_arecanut_file,
-    &project_gem_file,
+    &project_awsolotl_file,
+    &project_structguard_file,
     &project_sa2_file,
-    &project_arshirt_file,
-    &project_runeos_file
+    &project_gem_file,
+    &project_runeos_file,
+    &project_arecanut_file,
+    &project_arshirt_file
 };
 
 static vfs_node_t projects_dir={
     .name="projects",
     .type=VFS_DIR,
-    .child_count=5,
+    .child_count=7,
     .children=projects_children,
     .read=NULL,
     .write=NULL,

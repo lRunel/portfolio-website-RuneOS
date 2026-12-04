@@ -3,7 +3,8 @@ EMCC = ../emsdk/upstream/emscripten/emcc
 SRCS = core/kernel.c core/vfs.c core/resume.c \
        core/project_arecanut.c core/project_gem.c \
        core/project_sa2.c core/project_arshirt.c \
-       core/project_runeos.c kernel_wasm.c
+       core/project_runeos.c core/project_structguard.c \
+       core/project_awsolotl.c kernel_wasm.c
 INC  = -I include
 
 OUT_DIR = ../wasm

@@ -5,7 +5,7 @@ window.QA_RULES = [
     {
         pattern: /\b(hello|hi|hey|greetings)\b/i,
         answer: "Hi! I'm Cache (=^.^=), a scripted helper with fixed answers about Shubham's work. " +
-                "Ask about skills, education, contact, or a project: SA2, GEM, AWSolotl, Arecanut, ARWear, RuneOS."
+                "Ask about skills, education, contact, or a project: StructGuard, AWSolotl, SA2, GEM, Arecanut, ARWear, RuneOS."
     },
     {
         pattern: /\b(are you|is this) (an? )?(ai|llm|model|chatgpt|real)\b|\bhow do you work\b/i,
@@ -34,14 +34,21 @@ window.QA_RULES = [
     {
         pattern: /\b(skills?|stack|technolog|languages?)\b/i,
         answer: "Languages: Python, C, C++, SQL, Java, JavaScript. Backend & cloud: FastAPI, Flask, REST, Docker, " +
-                "AWS (DynamoDB, S3, IAM, ECS, Bedrock, CDK). ML: PyTorch, TensorFlow/TFLite, reinforcement learning (SAC/PPO). " +
+                "AWS (DynamoDB, S3, IAM, ECS, Bedrock, CDK). ML: PyTorch, TensorFlow/TFLite, ONNX, reinforcement learning. " +
                 "Data: Pandas, Polars, KNIME."
     },
     {
         pattern: /\b(sa2|campusfl|distlearn|distributed|federated|fedavg)\b/i,
         answer: "SA2 (CampusFL): distributed training across 3 gaming laptops and 3 Android phones, built by a 4-person team. " +
-                "A Soft Actor-Critic scheduler decides how long to wait for slow devices. In a 5-minute MNIST run it reached 94.07% " +
-                "test accuracy vs 84.62% for synchronous FedAvg; a tuned fixed heuristic reached 94.36%, so SAC matches the heuristic rather than beating it; the big gain comes from time-bounded rounds."
+                "An adaptive controller coordinates uneven devices without manual tuning. In a 5-minute MNIST run it reached 94.07% " +
+                "test accuracy vs 84.62% for synchronous FedAvg (+9.45 pts), matching a tuned async baseline (94.36%). " +
+                "Internal scheduling details are withheld pending patent filing."
+    },
+    {
+        pattern: /\b(structguard|firewall|pii|presidio|deberta|mcp)\b/i,
+        answer: "StructGuard: real-time offline AI data firewall & reversible PII vault for MCP & LangGraph tool traffic. " +
+                "Pairs a 10 us C++17 Unicode scanner with a pruned INT8 DeBERTa-v3 ONNX model (60.95 MB, 3.55 ms p50 CPU) " +
+                "achieving 0.9844 F1 and 0.26% FPR. Code: github.com/lRunel/mcp-data-security"
     },
     {
         pattern: /\b(gem|blackboard|multi-?agent|assistant)\b/i,
@@ -84,7 +91,7 @@ window.QA_RULES = [
     },
     {
         pattern: /\b(projects?|built|work)\b/i,
-        answer: "Projects: RuneOS (this site), SA2, GEM, AWSolotl, Arecanut disease detector, ARWear, LinuxFlow-E2B, SkillSwap. " +
+        answer: "Projects: RuneOS (this site), AWSolotl, StructGuard, SA2, GEM, Arecanut disease detector, ARWear, LinuxFlow-E2B, SkillSwap. " +
                 "Ask about any of them by name, or open Projects from the dock."
     },
     {

@@ -30,7 +30,7 @@ const AIProcess = (() => {
             if (rule.pattern.test(prompt)) return rule.answer;
         }
         return "I only know a fixed set of answers about Shubham's work. Try: 'skills', 'education', " +
-               "'contact', 'SA2', 'GEM', 'AWSolotl', 'Arecanut', or 'RuneOS'.";
+               "'contact', 'StructGuard', 'AWSolotl', 'SA2', 'GEM', 'Arecanut', or 'RuneOS'.";
     }
 
     return {

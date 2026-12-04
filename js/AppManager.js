@@ -590,14 +590,18 @@ Commands run on the kernel. Try 'ls', 'ps', 'cat /kernel/state', or 'help':`;
     renderProjects: (container) => {
         // stat: the one verified number worth leading with; accent: card colour.
         const projects = [
-            { slug: 'sa2', figure: 'hub', title: 'SA2 (CampusFL)', badge: 'Team of 4', accent: '#5ba0f5', featured: true,
-              stat: '+9.45 pts', statLabel: 'over synchronous training',
-              tags: ['PyTorch', 'Reinforcement Learning', 'FastAPI', 'Android'],
-              desc: 'Distributed training across laptops and phones. Time-bounded rounds reach 94.07% vs 84.62% for synchronous training in a 5-minute MNIST run; a Soft Actor-Critic controller matches a tuned heuristic.' },
             { slug: 'awsolotl', figure: 'vault', title: 'AWSolotl', badge: 'Hackathon', accent: '#f0a050', featured: true,
               gh: 'https://github.com/lRunel/AWSolotl', stat: '262 tests', statLabel: 'all passing',
               tags: ['AWS', 'Cedar', 'DynamoDB', 'pytest'],
               desc: "Checks an AI agent's proposed AWS actions against Cedar policies before they run, and records every decision in an append-only audit log." },
+            { slug: 'structguard', figure: 'sieve', title: 'StructGuard', badge: 'AI Security', accent: '#22d3ee', featured: true,
+              gh: 'https://github.com/lRunel/mcp-data-security', stat: '0.9844 F1', statLabel: 'at 3.55 ms p50 on CPU',
+              tags: ['C++17', 'DeBERTa-v3', 'ONNX INT8', 'MCP'],
+              desc: 'Offline AI data firewall and reversible session vault for MCP & LangGraph payloads. Separates real PII from look-alike order IDs by reading value and JSON path.' },
+            { slug: 'sa2', figure: 'hub', title: 'SA2 (CampusFL)', badge: 'Patent Pending', accent: '#5ba0f5', featured: true,
+              stat: '+9.45 pts', statLabel: 'over synchronous FedAvg',
+              tags: ['PyTorch', 'Distributed ML', 'FastAPI', 'Android'],
+              desc: 'Distributed training across 3 gaming laptops and 3 Android phones. Reaches 94.07% vs 84.62% for synchronous FedAvg in a 5-minute MNIST run, matching a hand-tuned baseline automatically (controller details withheld pending patent filing).' },
             { slug: 'gem', figure: 'relay', title: 'GEM', accent: '#4eca8b', featured: true,
               gh: 'https://github.com/lRunel/Gem', stat: '5 agents', statLabel: 'coordinated by a supervisor',
               tags: ['Python', 'Gemini API', 'Multi-Agent', 'Speech'],
